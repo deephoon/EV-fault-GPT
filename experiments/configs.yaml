@@ -1,0 +1,8 @@
+seed: 42
+fs: 10           # 가정 (EDA에서 확인/수정)
+window_size: 100 # 10 sec @10Hz
+step: 1
+channels: ["i_a","i_b","i_c","u_a","u_b","u_c","speed","torque"]
+split: [0.6, 0.2, 0.2]
+scaler_path: "data/processed/scaler_train.joblib"
+npz_out: "data/processed/pmsm_win100_step1.npz"

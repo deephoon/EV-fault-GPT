@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>하이브리드 피드백 설계</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script><style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap');
+        body {width: 1280px; min-height: 720px; overflow: hidden; font-family: 'Noto Sans KR', sans-serif;}
+        .threshold-line {
+            position: absolute;
+            height: 2px;
+            background-color: #374151;
+            transform-origin: left;
+        }
+        .hysteresis-line {
+            position: absolute;
+            border-left: 2px dashed #374151;
+            border-right: 2px dashed #374151;
+            height: 100px;
+        }
+        .feedback-box {
+            border: 2px solid;
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+            width: 180px;
+        }
+    
+html {
+    overflow: hidden;
+}</style>
+</head>
+<body>
+<div class="w-[1280px] h-[720px] bg-white flex flex-col" style=" overflow: hidden;">
+<!-- Header -->
+<div class="px-16 pt-12 pb-6">
+<h1 class="text-4xl font-bold text-[#374151]">하이브리드 피드백 설계</h1>
+<div class="w-24 h-1 bg-[#2563EB] mt-2"></div>
+</div>
+<!-- Main Content - Figure-Top Layout -->
+<div class="flex-1 px-16 pb-6">
+<!-- Top Section - Explanation -->
+<div class="mb-8">
+<p class="text-2xl text-[#374151] font-medium">CRITICAL=규칙 기반 즉시 지시, WARNING=GPT 설명. 히스테리시스로 경보 전환 안정화.</p>
+</div>
+<!-- Bottom Section - Branch Diagram -->
+<div class="flex-1 bg-gray-50 rounded-lg border border-gray-200 p-8 relative">
+<!-- Decision Threshold -->
+<div class="absolute top-1/2 left-0 w-full flex items-center justify-center">
+<div class="hysteresis-line top-0 bottom-0 left-1/2"></div>
+<div class="absolute top-[calc(50%-10px)] left-1/2 transform -translate-x-1/2 w-4 h-4 bg-[#374151] rounded-full"></div>
+<div class="absolute top-[calc(50%+10px)] left-1/2 transform -translate-x-1/2 text-sm font-medium text-[#374151]">임계치</div>
+</div>
+<!-- Branch Diagram -->
+<div class="flex justify-between items-center h-full">
+<!-- Input -->
+<div class="w-1/4 flex flex-col items-center">
+<div class="w-20 h-20 rounded-full bg-[#374151] flex items-center justify-center shadow-md mb-4">
+<i class="fas fa-exclamation-circle text-white text-4xl"></i>
+</div>
+<p class="text-xl font-medium text-[#374151] text-center">오차율</p>
+</div>
+<!-- Decision Node -->
+<div class="w-1/4 flex flex-col items-center">
+<div class="w-20 h-20 rounded-lg bg-white border-2 border-[#374151] flex items-center justify-center shadow-md mb-4">
+<i class="fas fa-code-branch text-[#374151] text-4xl"></i>
+</div>
+<p class="text-xl font-medium text-[#374151] text-center">판별</p>
+</div>
+<!-- Outputs -->
+<div class="w-2/4 flex justify-between">
+<!-- CRITICAL Path -->
+<div class="flex flex-col items-center">
+<div class="feedback-box border-[#DC2626] bg-[#FEE2E2] mb-4">
+<div class="w-12 h-12 rounded-full bg-[#DC2626] flex items-center justify-center mx-auto mb-2">
+<i class="fas fa-bolt text-white text-xl"></i>
+</div>
+<p class="text-lg font-bold text-[#DC2626]">CRITICAL</p>
+<p class="text-md text-gray-700">규칙 기반 즉시 지시</p>
+</div>
+</div>
+<!-- WARNING Path -->
+<div class="flex flex-col items-center">
+<div class="feedback-box border-[#F59E0B] bg-[#FEF3C7] mb-4">
+<div class="w-12 h-12 rounded-full bg-[#F59E0B] flex items-center justify-center mx-auto mb-2">
+<i class="fas fa-comment-alt text-white text-xl"></i>
+</div>
+<p class="text-lg font-bold text-[#F59E0B]">WARNING</p>
+<p class="text-md text-gray-700">GPT 설명</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Hysteresis Annotation -->
+<div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 text-center">
+<p class="text-lg font-medium text-[#374151]">히스테리시스 효과로 전환 안정화</p>
+</div>
+</div>
+<!-- Driver View Snapshot -->
+<div class="mt-6 flex items-center space-x-6">
+<div class="w-1/2 bg-white border border-gray-200 rounded-lg p-4 shadow-sm">
+<h3 class="text-xl font-medium text-[#374151] mb-3">Streamlit Driver View (WARNING)</h3>
+<img src="../assets/figures/hmi/hmi_warning_mock.png" alt="Driver view warning state mock screen" class="rounded shadow"/>
+</div>
+<div class="w-1/2 text-lg text-gray-700 leading-relaxed">
+<p class="mb-4"><span class="font-semibold text-[#F59E0B]">0.3 s 갱신</span>, <span class="font-semibold text-[#2563EB]">Grad-CAM 근거</span>, <span class="font-semibold text-[#16A34A]">행동 체크리스트</span>가 통합된 운전자 뷰를 제공한다.</p>
+<p>긴급 단계는 Rule 템플릿으로 즉시 정차를 지시하며, WARNING 단계는 GPT 설명과 TTS로 상황 인지를 보조한다. 모든 피드백은 <code>reports/logs/</code>에 JSON으로 저장된다.</p>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="px-16 py-4 flex justify-between items-center text-gray-500">
+<div class="text-lg">EV Fault Co‑Pilot (Academic)</div>
+<div class="text-lg" style="visibility: hidden;">8 / 11</div>
+</div>
+</div>
+
+</body></html>

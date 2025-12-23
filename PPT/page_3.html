@@ -1,0 +1,123 @@
+<!DOCTYPE html><html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>데이터 설정 및 평가 방법론</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet"/>
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script src="https://cdn.tailwindcss.com"></script><style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap');
+        body {width: 1280px; min-height: 762px; overflow: hidden; font-family: 'Noto Sans KR', sans-serif;}
+        .window-block {
+            height: 40px;
+            margin: 5px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+    
+html {
+    overflow: hidden;
+}</style>
+</head>
+<body>
+<div class="w-[1280px] h-[762px] bg-white flex flex-col" style=" overflow: hidden;">
+<!-- Header -->
+<div class="px-16 pt-12 pb-6">
+<h1 class="text-4xl font-bold text-[#374151]">데이터 설정 및 평가 방법론</h1>
+<div class="w-24 h-1 bg-[#2563EB] mt-2"></div>
+</div>
+<!-- Main Content -->
+<div class="flex-1 px-16 pb-6 flex flex-col">
+<!-- Top Visualization Area (60% of height) -->
+<div class="h-[60%] bg-gray-50 rounded-lg border border-gray-200 p-6 mb-4">
+<h3 class="text-2xl font-medium text-[#374151] mb-4">윈도우·분할 타임라인</h3>
+<div class="flex h-[40%] mb-6">
+<div class="w-1/4 text-center flex flex-col justify-center">
+<div class="bg-[#374151] window-block rounded">
+                            입력 10 Hz
+                        </div>
+<p class="text-lg mt-2">샘플링 주기</p>
+</div>
+<div class="w-1/4 text-center flex flex-col justify-center">
+<div class="bg-[#16A34A] window-block rounded">
+                            윈도우 10 s
+                        </div>
+<p class="text-lg mt-2">패턴 인식 단위</p>
+</div>
+<div class="w-1/4 text-center flex flex-col justify-center">
+<div class="bg-[#F59E0B] window-block rounded">
+                            any-positive 라벨
+                        </div>
+<p class="text-lg mt-2">클래스 불균형 해결</p>
+</div>
+<div class="w-1/4 text-center flex flex-col justify-center">
+<div class="bg-[#2563EB] window-block rounded">
+                            지표: Acc/Macro-F1/NLL/ECE
+                        </div>
+<p class="text-lg mt-2">모델 성능 평가</p>
+</div>
+</div>
+<!-- Time-based Split Visualization -->
+<div class="h-[45%]">
+<p class="text-xl font-medium text-[#374151] mb-2">시간 분할 (70/15/15)</p>
+<div class="flex h-16">
+<div class="w-[70%] bg-[#16A34A] rounded-l flex items-center justify-center">
+<span class="text-white text-xl font-bold">Training 70%</span>
+</div>
+<div class="w-[15%] bg-[#F59E0B] flex items-center justify-center">
+<span class="text-white text-xl font-bold">Validation 15%</span>
+</div>
+<div class="w-[15%] bg-[#DC2626] rounded-r flex items-center justify-center">
+<span class="text-white text-xl font-bold">Test 15%</span>
+</div>
+</div>
+<div class="flex justify-between mt-2 text-sm text-gray-600">
+<div class="w-[70%] text-left">모델 학습 및 하이퍼파라미터 조정</div>
+<div class="w-[15%] text-center">모델 선택 및 검증</div>
+<div class="w-[15%] text-right">최종 성능 평가</div>
+</div>
+</div>
+</div>
+<!-- Bottom Content Area (40% of height) -->
+<div class="h-[40%] flex flex-col">
+<div class="flex-1 flex space-x-6">
+<div class="w-1/2 bg-gray-50 rounded-lg border border-gray-200 p-5 flex">
+<div class="mr-4 text-[#16A34A]">
+<i class="fas fa-database text-4xl"></i>
+</div>
+<div>
+<h3 class="text-xl font-medium text-[#374151] mb-2">데이터 설정</h3>
+<ul class="list-disc list-inside text-lg space-y-1 text-gray-700">
+<li>저주파 10 Hz 센서 데이터</li>
+<li>10초 윈도우 크기</li>
+<li>any-positive 라벨링 방식</li>
+</ul>
+</div>
+</div>
+<div class="w-1/2 bg-gray-50 rounded-lg border border-gray-200 p-5 flex">
+<div class="mr-4 text-[#2563EB]">
+<i class="fas fa-chart-line text-4xl"></i>
+</div>
+<div>
+<h3 class="text-xl font-medium text-[#374151] mb-2">평가 방식</h3>
+<ul class="list-disc list-inside text-lg space-y-1 text-gray-700">
+<li>시간 기반 분할 (70/15/15)</li>
+<li>정확도 (Accuracy)</li>
+<li>매크로 F1 점수</li>
+<li>NLL 및 ECE 손실 지표</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="px-16 py-4 flex justify-between items-center text-gray-500">
+<div class="text-lg">EV Fault Co‑Pilot (Academic)</div>
+<div class="text-lg" style="visibility: hidden;">3 / 11</div>
+</div>
+</div>
+
+</body></html>

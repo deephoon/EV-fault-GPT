@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Temperature Scaling 확률 보정</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet"/>
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script src="https://cdn.tailwindcss.com"></script><style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap');
+        body {width: 1280px; min-height: 738px; overflow: hidden; font-family: 'Noto Sans KR', sans-serif;}
+        .equation {
+            font-family: 'STIX Two Math', 'Cambria Math', serif;
+        }
+        .table-header {
+            background-color: #374151;
+            color: white;
+        }
+        .table-row-even {
+            background-color: #f3f4f6;
+        }
+        .table-row-odd {
+            background-color: white;
+        }
+    
+html {
+    overflow: hidden;
+}</style>
+</head>
+<body>
+<div class="w-[1280px] h-[738px] bg-white flex flex-col" style=" overflow: hidden;">
+<!-- Header -->
+<div class="px-16 pt-12 pb-6">
+<h1 class="text-4xl font-bold text-[#374151]">Temperature Scaling 확률 보정</h1>
+<div class="w-24 h-1 bg-[#2563EB] mt-2"></div>
+</div>
+<!-- Main Content -->
+<div class="flex-1 px-16 flex flex-col">
+<!-- Equation Section -->
+</div>
+<!-- Calibration Evidence & Table -->
+<div class="flex flex-1">
+<!-- Left Column -->
+<div class="w-1/2 pr-6 flex flex-col">
+<div class="flex items-center mb-4">
+<div class="w-10 h-10 rounded-full bg-[#2563EB] flex items-center justify-center mr-3">
+<i class="fas fa-chart-area text-white text-lg"></i>
+</div>
+<h3 class="text-xl font-medium text-[#374151]">신뢰도 곡선 (Test)</h3>
+</div>
+<div class="flex-1 bg-gray-50 rounded-lg border border-gray-200 p-4 flex items-center justify-center">
+<img src="../assets/figures/calibration/reliability_diagram.png" alt="Reliability diagram comparing calibrated vs raw probabilities" class="max-w-full max-h-full rounded"/>
+</div>
+<p class="text-sm text-gray-500 mt-3 text-center">ECE 감소: Validation 0.156→0.047 · Test 0.154→0.051</p>
+</div>
+<!-- Right Column -->
+<div class="w-1/2 pl-6 flex flex-col">
+<div class="flex items-center mb-4">
+<div class="w-10 h-10 rounded-full bg-[#F59E0B] flex items-center justify-center mr-3">
+<i class="fas fa-table text-white text-lg"></i>
+</div>
+<h3 class="text-xl font-medium text-[#374151]">NLL / ECE 전후 비교</h3>
+</div>
+<div class="ml-14 overflow-hidden border border-gray-200 rounded-lg bg-white shadow-sm">
+<table class="min-w-full divide-y divide-gray-200">
+<thead class="bg-[#374151] text-white">
+<tr>
+<th class="px-4 py-3 text-left text-lg font-medium">지표</th>
+<th class="px-4 py-3 text-center text-lg font-medium">Validation</th>
+<th class="px-4 py-3 text-center text-lg font-medium">Test</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-200 text-lg">
+<tr class="bg-gray-50">
+<td class="px-4 py-3 font-medium">ECE</td>
+<td class="px-4 py-3 text-center">0.156 → 0.047</td>
+<td class="px-4 py-3 text-center">0.154 → 0.051</td>
+</tr>
+<tr>
+<td class="px-4 py-3 font-medium">NLL</td>
+<td class="px-4 py-3 text-center">0.393 → 0.273</td>
+<td class="px-4 py-3 text-center">0.456 → 0.347</td>
+</tr>
+</tbody>
+</table>
+<p class="text-xs text-gray-500 text-right pr-3 py-2">※ Temperature Scaling (T = 0.600)</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="px-16 py-4 flex justify-between items-center text-gray-500">
+<div class="text-lg">EV Fault Co‑Pilot (Academic)</div>
+<div class="text-lg" style="visibility: hidden;">6 / 11</div>
+</div>
+</div>
+
+</body></html>

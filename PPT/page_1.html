@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EV Fault Co-Pilot</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script><style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap');
+        
+        body {width: 1280px; height: 720px; overflow: hidden; font-family: 'Noto Sans KR', sans-serif;
+            margin: 0;
+            padding: 0;}
+        
+        .slide {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            
+        }
+        
+        .geometric-shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            background: linear-gradient(135deg, #16A34A, #2563EB);
+        }
+        
+        .grid-line {
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+    
+html {
+    overflow: hidden;
+}</style>
+</head>
+<body>
+<div class="slide bg-gradient-to-br from-gray-800 to-gray-900 text-white flex flex-col justify-center items-center relative" style=" overflow: hidden;">
+<!-- Geometric background elements -->
+<div class="geometric-shape w-96 h-96 -top-20 -left-20"></div>
+<div class="geometric-shape w-64 h-64 bottom-10 right-10"></div>
+<div class="geometric-shape w-80 h-80 bottom-40 -left-20"></div>
+<!-- Grid lines -->
+<div class="grid-line h-1 w-full top-32"></div>
+<div class="grid-line h-1 w-full top-64"></div>
+<div class="grid-line h-1 w-full top-96"></div>
+<div class="grid-line w-1 h-full left-32"></div>
+<div class="grid-line w-1 h-full left-64"></div>
+<div class="grid-line w-1 h-full left-96"></div>
+<!-- Content container -->
+<div class="z-10 px-16 py-12 w-full max-w-5xl text-center">
+<!-- Title section -->
+<h1 class="text-5xl font-bold mb-6 tracking-tight">EV Fault Co‑Pilot</h1>
+<h2 class="text-3xl font-medium mb-12 text-blue-300">10 Hz PMSM 기반 구동계 이상 예측 및 설명형 피드백 시스템</h2>
+<!-- Decorative element -->
+<div class="w-24 h-1 bg-blue-500 mx-auto mb-12"></div>
+<!-- Author information -->
+<div class="mt-16 text-xl">
+<p class="mb-2">정재훈 | 숭실대학교 전자정보공학부 IT융합전공</p>
+</div>
+<!-- Abstract technical visualization -->
+<div class="absolute bottom-16 w-full flex justify-center">
+<div class="flex items-center space-x-6">
+<div class="w-16 h-16 border-2 border-green-500 rounded-full flex items-center justify-center">
+<i class="fas fa-exclamation-triangle text-yellow-500 text-2xl"></i>
+</div>
+<div class="w-16 h-1 bg-blue-500"></div>
+<div class="w-16 h-16 border-2 border-blue-500 rounded-full flex items-center justify-center">
+<i class="fas fa-cogs text-blue-300 text-2xl"></i>
+</div>
+<div class="w-16 h-1 bg-blue-500"></div>
+<div class="w-16 h-16 border-2 border-yellow-500 rounded-full flex items-center justify-center">
+<i class="fas fa-lightbulb text-yellow-300 text-2xl"></i>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom status indicators -->
+<div class="absolute bottom-6 left-6 flex space-x-3">
+<div class="w-3 h-3 rounded-full bg-green-500"></div>
+<div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+<div class="w-3 h-3 rounded-full bg-red-500"></div>
+</div>
+<!-- Bottom right slide number -->
+<div class="absolute bottom-6 right-6 text-sm opacity-70" style="visibility: hidden;">
+            1 / 11
+        </div>
+</div>
+
+</body></html>

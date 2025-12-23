@@ -1,0 +1,137 @@
+<!DOCTYPE html><html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>E2E 시스템 개요</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet"/>
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script src="https://cdn.tailwindcss.com"></script><style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap');
+        body {width: 1280px; min-height: 720px; overflow: hidden; font-family: 'Noto Sans KR', sans-serif;}
+        .pipeline-arrow {
+            position: relative;
+            height: 2px;
+            background-color: #374151;
+            margin: 0 8px;
+        }
+        .pipeline-arrow:after {
+            content: '';
+            position: absolute;
+            right: -8px;
+            top: -4px;
+            width: 0;
+            height: 0;
+            border-left: 8px solid #374151;
+            border-top: 5px solid transparent;
+            border-bottom: 5px solid transparent;
+        }
+    
+html {
+    overflow: hidden;
+}</style>
+</head>
+<body>
+<div class="w-[1280px] h-[720px] bg-white flex flex-col" style=" overflow: hidden;">
+<!-- Header -->
+<div class="px-16 pt-12 pb-6">
+<h1 class="text-4xl font-bold text-[#374151]">E2E 시스템 개요</h1>
+<div class="w-24 h-1 bg-[#2563EB] mt-2"></div>
+</div>
+<!-- Top Figure Frame - Pipeline Visualization -->
+<div class="h-[40%] px-16 py-6">
+<div class="w-full h-full bg-gray-50 rounded-lg border border-gray-200 shadow-sm flex items-center justify-center">
+<div class="flex items-center justify-between w-full px-10">
+<!-- Data -->
+<div class="flex flex-col items-center w-32">
+<div class="w-20 h-20 rounded-lg bg-[#374151] flex items-center justify-center shadow-md mb-3">
+<i class="fas fa-database text-white text-4xl"></i>
+</div>
+<span class="text-lg font-medium text-[#374151]">데이터</span>
+</div>
+<!-- Arrow -->
+<div class="pipeline-arrow w-20"></div>
+<!-- 1D-CNN -->
+<div class="flex flex-col items-center w-32">
+<div class="w-20 h-20 rounded-lg bg-[#16A34A] flex items-center justify-center shadow-md mb-3">
+<i class="fas fa-wave-square text-white text-4xl"></i>
+</div>
+<span class="text-lg font-medium text-[#374151]">1D-CNN</span>
+</div>
+<!-- Arrow -->
+<div class="pipeline-arrow w-20"></div>
+<!-- Calibration -->
+<div class="flex flex-col items-center w-32">
+<div class="w-20 h-20 rounded-lg bg-[#F59E0B] flex items-center justify-center shadow-md mb-3">
+<i class="fas fa-balance-scale text-white text-4xl"></i>
+</div>
+<span class="text-lg font-medium text-[#374151]">보정</span>
+</div>
+<!-- Arrow -->
+<div class="pipeline-arrow w-20"></div>
+<!-- XAI -->
+<div class="flex flex-col items-center w-32">
+<div class="w-20 h-20 rounded-lg bg-[#2563EB] flex items-center justify-center shadow-md mb-3">
+<i class="fas fa-search-plus text-white text-4xl"></i>
+</div>
+<span class="text-lg font-medium text-[#374151]">XAI</span>
+</div>
+<!-- Arrow -->
+<div class="pipeline-arrow w-20"></div>
+<!-- Feedback -->
+<div class="flex flex-col items-center w-32">
+<div class="w-20 h-20 rounded-lg bg-[#DC2626] flex items-center justify-center shadow-md mb-3">
+<i class="fas fa-comment-dots text-white text-4xl"></i>
+</div>
+<span class="text-lg font-medium text-[#374151]">피드백</span>
+</div>
+<!-- Arrow -->
+<div class="pipeline-arrow w-20"></div>
+<!-- HMI -->
+<div class="flex flex-col items-center w-32">
+<div class="w-20 h-20 rounded-lg bg-[#374151] flex items-center justify-center shadow-md mb-3">
+<i class="fas fa-desktop text-white text-4xl"></i>
+</div>
+<span class="text-lg font-medium text-[#374151]">HMI</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Content -->
+<div class="flex-1 px-16 py-6">
+<div class="bg-gray-50 p-6 rounded-lg border border-gray-200 shadow-sm h-full flex flex-col justify-center">
+<p class="text-2xl text-[#374151] mb-4">탐지→보정→설명→피드백으로 연결되는 E2E 구조를 구성하였다.</p>
+<div class="grid grid-cols-4 gap-6 mt-4">
+<div class="flex items-center">
+<div class="bg-[#16A34A] p-2 rounded-full mr-3">
+<i class="fas fa-search text-white"></i>
+</div>
+<span class="text-lg">탐지</span>
+</div>
+<div class="flex items-center">
+<div class="bg-[#F59E0B] p-2 rounded-full mr-3">
+<i class="fas fa-sliders-h text-white"></i>
+</div>
+<span class="text-lg">보정</span>
+</div>
+<div class="flex items-center">
+<div class="bg-[#2563EB] p-2 rounded-full mr-3">
+<i class="fas fa-info-circle text-white"></i>
+</div>
+<span class="text-lg">설명</span>
+</div>
+<div class="flex items-center">
+<div class="bg-[#DC2626] p-2 rounded-full mr-3">
+<i class="fas fa-reply text-white"></i>
+</div>
+<span class="text-lg">피드백</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="px-16 py-4 flex justify-between items-center text-gray-500">
+<div class="text-lg">EV Fault Co‑Pilot (Academic)</div>
+<div class="text-lg" style="visibility: hidden;">4 / 11</div>
+</div>
+</div>
+
+</body></html>

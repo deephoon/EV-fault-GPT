@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>문제 정의 및 필요성</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script><style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap');
+        body {width: 1280px; min-height: 720px; overflow: hidden; font-family: 'Noto Sans KR', sans-serif;}
+        .flow-arrow {
+            position: relative;
+            height: 2px;
+            background-color: #374151;
+            margin: 0 10px;
+        }
+        .flow-arrow:after {
+            content: '';
+            position: absolute;
+            right: -8px;
+            top: -4px;
+            width: 0;
+            height: 0;
+            border-left: 8px solid #374151;
+            border-top: 5px solid transparent;
+            border-bottom: 5px solid transparent;
+        }
+    
+html {
+    overflow: hidden;
+}</style>
+</head>
+<body>
+<div class="w-[1280px] h-[720px] bg-white flex flex-col" style=" overflow: hidden;">
+<!-- Header -->
+<div class="px-16 pt-12 pb-6">
+<h1 class="text-4xl font-bold text-[#374151]">문제 정의 및 필요성</h1>
+<div class="w-24 h-1 bg-[#2563EB] mt-2"></div>
+</div>
+<!-- Main Content - Two Column Layout -->
+<div class="flex flex-1 px-16 pb-12">
+<!-- Left Column - Key Points -->
+<div class="w-1/2 pr-8">
+<ul class="space-y-6">
+<li class="flex items-start">
+<div class="bg-[#F59E0B] p-2 rounded-full mr-4 mt-1">
+<i class="fas fa-exclamation-triangle text-white text-xl"></i>
+</div>
+<div>
+<p class="text-2xl font-medium text-[#374151] mb-1">HMI 한계</p>
+<p class="text-xl text-gray-700">경고등 중심 환경에서 원인·심각도·대응 지침 제시가 제한적이다</p>
+</div>
+</li>
+<li class="flex items-start">
+<div class="bg-[#DC2626] p-2 rounded-full mr-4 mt-1">
+<i class="fas fa-wave-square text-white text-xl"></i>
+</div>
+<div>
+<p class="text-2xl font-medium text-[#374151] mb-1">저주파 데이터 환경</p>
+<p class="text-xl text-gray-700">10 Hz 저주파 데이터가 많아 초기 징후 검출이 어렵다</p>
+</div>
+</li>
+<li class="flex items-start">
+<div class="bg-[#16A34A] p-2 rounded-full mr-4 mt-1">
+<i class="fas fa-bell-slash text-white text-xl"></i>
+</div>
+<div>
+<p class="text-2xl font-medium text-[#374151] mb-1">알람 피로 문제</p>
+<p class="text-xl text-gray-700">경보 피로를 억제하면서 조기 탐지와 행동 유도가 필요하다</p>
+</div>
+</li>
+</ul>
+</div>
+<!-- Right Column - Flow Diagram -->
+<div class="w-1/2 pl-8 flex flex-col justify-center">
+<div class="bg-gray-50 p-6 rounded-lg border border-gray-200 shadow-sm">
+<p class="text-2xl font-medium text-center mb-8 text-[#374151]">경고등→인지부하→오판/무시 흐름</p>
+<div class="flex items-center justify-between mb-12">
+<div class="w-24 h-24 rounded-lg bg-[#F59E0B] flex items-center justify-center shadow-md">
+<i class="fas fa-lightbulb text-white text-5xl"></i>
+</div>
+<div class="flow-arrow w-24"></div>
+<div class="w-24 h-24 rounded-lg bg-[#374151] flex items-center justify-center shadow-md">
+<i class="fas fa-brain text-white text-5xl"></i>
+</div>
+<div class="flow-arrow w-24"></div>
+<div class="w-24 h-24 rounded-lg bg-[#DC2626] flex items-center justify-center shadow-md">
+<i class="fas fa-eye-slash text-white text-5xl"></i>
+</div>
+</div>
+<div class="flex justify-between text-lg">
+<div class="w-24 text-center text-gray-700">경고등</div>
+<div class="w-24 text-center text-gray-700">인지부하</div>
+<div class="w-24 text-center text-gray-700">오판/무시</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="px-16 py-4 flex justify-between items-center text-gray-500">
+<div class="text-lg">EV Fault Co‑Pilot (Academic)</div>
+<div class="text-lg" style="visibility: hidden;">2 / 11</div>
+</div>
+</div>
+
+</body></html>

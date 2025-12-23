@@ -1,0 +1,17 @@
+base_config: experiments/cnn_config.yaml
+parameters:
+  model.hidden_channels:
+    - [64, 128]
+    - [96, 192]
+  model.kernel_sizes:
+    - [7, 5]
+    - [9, 5]
+  model.dropout:
+    - 0.2
+    - 0.3
+  training.lr:
+    - 0.0005
+    - 0.0003
+  training.weight_decay:
+    - 0.0005
+    - 0.0001

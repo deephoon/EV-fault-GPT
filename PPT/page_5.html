@@ -1,0 +1,138 @@
+<!DOCTYPE html><html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>1D-CNN 기반 이상 탐지 모델</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script><style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap');
+        body {width: 1280px; min-height: 720px; overflow: hidden; font-family: 'Noto Sans KR', sans-serif;}
+        .cnn-layer {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            margin: 0 8px;
+            transition: all 0.3s ease;
+        }
+        .cnn-layer:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .arrow {
+            position: relative;
+            width: 40px;
+            height: 2px;
+            background-color: #374151;
+            margin: 0 8px;
+        }
+        .arrow:after {
+            content: '';
+            position: absolute;
+            right: -8px;
+            top: -4px;
+            width: 0;
+            height: 0;
+            border-left: 8px solid #374151;
+            border-top: 5px solid transparent;
+            border-bottom: 5px solid transparent;
+        }
+    
+html {
+    overflow: hidden;
+}</style>
+</head>
+<body>
+<div class="w-[1280px] h-[720px] bg-white flex flex-col" style=" overflow: hidden;">
+<!-- Header -->
+<div class="px-16 pt-12 pb-6">
+<h1 class="text-4xl font-bold text-[#374151]">1D-CNN 기반 이상 탐지 모델</h1>
+<div class="w-24 h-1 bg-[#2563EB] mt-2"></div>
+</div>
+<!-- Main Content - Figure-Top Layout -->
+<div class="flex-1 px-16 flex flex-col">
+<!-- Top Section - CNN Architecture Visualization -->
+<div class="h-3/5 flex items-center justify-center bg-gray-50 rounded-lg p-6 mb-6">
+<div class="flex items-center justify-between w-full">
+<!-- Input -->
+<div class="cnn-layer bg-blue-100 border-2 border-[#2563EB] p-4 w-32 h-48">
+<i class="fas fa-wave-square text-[#2563EB] text-3xl mb-2"></i>
+<p class="text-lg font-medium text-[#374151]">입력</p>
+<p class="text-sm text-gray-600">10 Hz 데이터</p>
+</div>
+<!-- Conv -->
+<div class="cnn-layer bg-green-100 border-2 border-[#16A34A] p-4 w-32 h-48">
+<i class="fas fa-filter text-[#16A34A] text-3xl mb-2"></i>
+<p class="text-lg font-medium text-[#374151]">Conv</p>
+<p class="text-sm text-gray-600">국소 패턴 추출</p>
+</div>
+<!-- Arrow -->
+<div class="arrow"></div>
+<!-- Batch Normalization -->
+<div class="cnn-layer bg-yellow-100 border-2 border-[#F59E0B] p-4 w-32 h-48">
+<i class="fas fa-balance-scale text-[#F59E0B] text-3xl mb-2"></i>
+<p class="text-lg font-medium text-[#374151]">BN</p>
+<p class="text-sm text-gray-600">안정적 학습</p>
+</div>
+<!-- Arrow -->
+<div class="arrow"></div>
+<!-- Global Average Pooling -->
+<div class="cnn-layer bg-red-100 border-2 border-[#DC2626] p-4 w-32 h-48">
+<i class="fas fa-compress-arrows-alt text-[#DC2626] text-3xl mb-2"></i>
+<p class="text-lg font-medium text-[#374151]">GAP</p>
+<p class="text-sm text-gray-600">차원 축소</p>
+</div>
+<!-- Arrow -->
+<div class="arrow"></div>
+<!-- Softmax -->
+<div class="cnn-layer bg-purple-100 border-2 border-[#8B5CF6] p-4 w-32 h-48">
+<i class="fas fa-percentage text-[#8B5CF6] text-3xl mb-2"></i>
+<p class="text-lg font-medium text-[#374151]">Softmax</p>
+<p class="text-sm text-gray-600">분류 확률</p>
+</div>
+</div>
+</div>
+<!-- Bottom Section - Key Points -->
+<div class="h-2/5 flex flex-col justify-center">
+<div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+<ul class="space-y-4">
+<li class="flex items-start">
+<div class="bg-[#16A34A] p-2 rounded-full mr-4 mt-1">
+<i class="fas fa-microchip text-white text-xl"></i>
+</div>
+<div>
+<p class="text-2xl font-medium text-[#374151]">국소 패턴 감지</p>
+<p class="text-xl text-gray-700">저주파 제약에서 효과적으로 국소 패턴을 추출</p>
+</div>
+</li>
+<li class="flex items-start">
+<div class="bg-[#2563EB] p-2 rounded-full mr-4 mt-1">
+<i class="fas fa-feather-alt text-white text-xl"></i>
+</div>
+<div>
+<p class="text-2xl font-medium text-[#374151]">경량 구조</p>
+<p class="text-xl text-gray-700">모델 파라미터 감소 및 계산 복잡도 감소</p>
+</div>
+</li>
+<li class="flex items-start">
+<div class="bg-[#F59E0B] p-2 rounded-full mr-4 mt-1">
+<i class="fas fa-bolt text-white text-xl"></i>
+</div>
+<div>
+<p class="text-2xl font-medium text-[#374151]">실시간 추론</p>
+<p class="text-xl text-gray-700">즉시 탐지 및 피드백 가능하도록 최적화</p>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="px-16 py-4 flex justify-between items-center text-gray-500">
+<div class="text-lg">EV Fault Co‑Pilot (Academic)</div>
+<div class="text-lg" style="visibility: hidden;">5 / 11</div>
+</div>
+</div>
+
+</body></html>

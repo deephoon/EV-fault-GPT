@@ -1,0 +1,122 @@
+<!DOCTYPE html><html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>한계점 및 위협요인</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script><style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap');
+        body {width: 1280px; min-height: 720px; overflow: hidden; font-family: 'Noto Sans KR', sans-serif;}
+        .card {
+            transition: all 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+    
+html {
+    overflow: hidden;
+}</style>
+</head>
+<body>
+<div class="w-[1280px] h-[720px] bg-white flex flex-col" style=" overflow: hidden;">
+<!-- Header -->
+<div class="px-16 pt-12 pb-6">
+<h1 class="text-4xl font-bold text-[#374151]">한계점 및 위협요인</h1>
+<div class="w-24 h-1 bg-[#2563EB] mt-2"></div>
+</div>
+<!-- Main Content - Two Column Layout -->
+<div class="flex flex-1 px-16 pb-12">
+<!-- Left Column - Limitations -->
+<div class="w-1/2 pr-8">
+<p class="text-2xl font-medium text-[#374151] mb-6">한계점</p>
+<div class="space-y-4">
+<div class="card bg-gray-50 p-4 rounded-lg border-l-4 border-[#DC2626] flex items-start">
+<div class="bg-[#DC2626] p-2 rounded-full mr-4">
+<i class="fas fa-database text-white text-xl"></i>
+</div>
+<div>
+<p class="text-xl font-medium text-[#374151]">단일 데이터셋</p>
+<p class="text-lg text-gray-600">특정 모델에 대한 데이터만 수집되어 일반화에 제약이 있다</p>
+</div>
+</div>
+<div class="card bg-gray-50 p-4 rounded-lg border-l-4 border-[#F59E0B] flex items-start">
+<div class="bg-[#F59E0B] p-2 rounded-full mr-4">
+<i class="fas fa-exclamation-circle text-white text-xl"></i>
+</div>
+<div>
+<p class="text-xl font-medium text-[#374151]">FP 문제</p>
+<p class="text-lg text-gray-600">any-positive 라벨링으로 인한 False Positive율 증가</p>
+</div>
+</div>
+<div class="card bg-gray-50 p-4 rounded-lg border-l-4 border-[#2563EB] flex items-start">
+<div class="bg-[#2563EB] p-2 rounded-full mr-4">
+<i class="fas fa-clock text-white text-xl"></i>
+</div>
+<div>
+<p class="text-xl font-medium text-[#374151]">LLM 지연/가용성</p>
+<p class="text-lg text-gray-600">클라우드 기반 LLM으로 인한 지연 및 가용성 문제</p>
+</div>
+</div>
+<div class="card bg-gray-50 p-4 rounded-lg border-l-4 border-[#16A34A] flex items-start">
+<div class="bg-[#16A34A] p-2 rounded-full mr-4">
+<i class="fas fa-shield-alt text-white text-xl"></i>
+</div>
+<div>
+<p class="text-xl font-medium text-[#374151]">ISO 26262 검증</p>
+<p class="text-lg text-gray-600">안전 관련 표준에 대한 충분한 검증이 필요하다</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column - Mitigation strategies -->
+<div class="w-1/2 pl-8">
+<p class="text-2xl font-medium text-[#374151] mb-6">완화전략</p>
+<div class="space-y-4">
+<div class="card bg-gray-50 p-4 rounded-lg border-l-4 border-[#16A34A] flex items-start">
+<div class="bg-[#16A34A] p-2 rounded-full mr-4">
+<i class="fas fa-chart-line text-white text-xl"></i>
+</div>
+<div>
+<p class="text-xl font-medium text-[#374151]">다차종 수집</p>
+<p class="text-lg text-gray-600">여러 차종의 데이터를 수집하여 일반화 성능 향상</p>
+</div>
+</div>
+<div class="card bg-gray-50 p-4 rounded-lg border-l-4 border-[#2563EB] flex items-start">
+<div class="bg-[#2563EB] p-2 rounded-full mr-4">
+<i class="fas fa-sliders-h text-white text-xl"></i>
+</div>
+<div>
+<p class="text-xl font-medium text-[#374151]">히스테리시스 튜닝</p>
+<p class="text-lg text-gray-600">경보 전환 안정화를 위한 적절한 히스테리시스 값 설정</p>
+</div>
+</div>
+<div class="card bg-gray-50 p-4 rounded-lg border-l-4 border-[#F59E0B] flex items-start">
+<div class="bg-[#F59E0B] p-2 rounded-full mr-4">
+<i class="fas fa-microchip text-white text-xl"></i>
+</div>
+<div>
+<p class="text-xl font-medium text-[#374151]">온디바이스 LLM/TTS</p>
+<p class="text-lg text-gray-600">클라우드 의존도 감소를 위한 로컬 처리 방식 개선</p>
+</div>
+</div>
+<div class="card bg-gray-50 p-4 rounded-lg border-l-4 border-[#DC2626] flex items-start">
+<div class="bg-[#DC2626] p-2 rounded-full mr-4">
+<i class="fas fa-vial text-white text-xl"></i>
+</div>
+<div>
+<p class="text-xl font-medium text-[#374151]">테스트 하네스 계획</p>
+<p class="text-lg text-gray-600">ISO 26262 적합성을 위한 체계적 테스트 프레임워크 구축</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="px-16 py-4 flex justify-between items-center text-gray-500">
+<div class="text-lg">EV Fault Co‑Pilot (Academic)</div>
+<div class="text-lg" style="visibility: hidden;">10 / 11</div>
+</div>
+</div>
+
+</body></html>

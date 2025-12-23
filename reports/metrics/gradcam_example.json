@@ -1,0 +1,6 @@
+{
+  "sample_index": 770,
+  "true_label": "F1",
+  "pred_label": "F1",
+  "target_layer": "features.11.conv2"
+}

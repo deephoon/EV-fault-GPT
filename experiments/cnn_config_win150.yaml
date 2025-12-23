@@ -1,0 +1,30 @@
+model:
+  hidden_channels: [96, 192, 256]
+  kernel_sizes: [11, 7, 3]
+  dilations: [1, 2, 2]
+  dropout: 0.18
+  aggregation: avgmax
+  head_hidden: 192
+
+training:
+  seed: 42
+  batch_size: 64
+  lr: 0.00024
+  weight_decay: 1.2e-4
+  epochs: 70
+  patience: 8
+  grad_clip: 1.0
+  device: auto
+  num_workers: 0
+  label_smoothing: 0.06
+  class_weight_power: 0.95
+  scheduler:
+    type: cosine
+    T_max: 60
+    min_lr: 1.0e-5
+
+data:
+  window_size: 150
+  step: 1
+  scaler_path: data/processed/scaler_train.joblib
+  npz_path: data/processed/pmsm_win150_step1.npz
