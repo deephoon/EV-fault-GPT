@@ -2,7 +2,7 @@
 """학습한 모델과 시험 구간 녹화를 웹 화면(web/)이 읽는 파일로 내보냄.
 
 - web/data/model.bin : 가중치(float16)를 순서대로 이어 붙인 파일
-- web/data/meta.json : 층 이름 · 모양, 표준화 값, 보정 온도, 온도 환산 계수, 고장 이름
+- web/data/meta.json : 층 이름 · 모양, 표준화 값, 보정 온도, 센서 숫자 범위, 고장 이름
 - web/data/replay.json : 고장별 시험 구간 녹화. 전처리로 자르기 전의 센서 숫자
 - web/test/expected.json : 파이썬이 계산한 정답 확률. 웹 계산이 같은지 비교하는 데 씀
 """

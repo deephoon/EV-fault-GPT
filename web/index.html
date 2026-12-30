@@ -21,7 +21,7 @@
       <nav aria-label="아래 내용">
         <a href="#why">판단 근거</a>
         <a href="#mine" class="wide">내 데이터</a>
-        <button id="sound" type="button" aria-pressed="false">소리 켜기</button>
+        <button id="sound" type="button">소리 켜기</button>
       </nav>
     </header>
 
@@ -31,6 +31,7 @@
     </div>
     <div class="act">
       <button id="next" type="button" hidden></button>
+      <button id="back" type="button" hidden>이전</button>
       <p id="smoke" hidden>연기가 나거나 타는 냄새가 나면 바로 내려 멀리 떨어지세요. 119에는 전기차라고 알리세요.</p>
     </div>
 
@@ -46,7 +47,7 @@
       <div class="time">
         <button id="toggle" type="button" disabled>재생</button>
         <input id="seek" type="range" min="0" max="100" step="0.5" value="0" aria-label="재생 위치" disabled>
-        <output id="clock">0:00</output>
+        <span id="clock">0:00</span>
       </div>
       <p id="source">실험실 모터에서 잰 데이터입니다. 실제 차와 연결되어 있지 않습니다.</p>
     </div>
@@ -82,7 +83,7 @@
       <div class="two">
         <div>
           <h3>시험한 결과</h3>
-          <p>학습에 쓰지 않은 3분 38초 데이터로 시험했습니다. 고장 종류는 99.0%, 고장 난 스위치까지는 97.6% 맞혔습니다.</p>
+          <p>학습에 쓰지 않은 3분 38초 데이터로 시험했습니다. 고장 종류는 99.0%, 고장 난 스위치까지는 97.6% 맞혔습니다. 단락은 시험 데이터가 고장마다 10초보다 짧아 다른 상태와 섞인 구간으로만 확인했습니다.</p>
           <p>정상 데이터 뒤에 고장 여덟 가지를 하나씩 이어 붙였을 때 모두 3.5~6.5초 안에 알렸습니다. 정상 데이터 1분 26초 동안 한 번도 잘못 알리지 않았습니다.</p>
         </div>
         <div>
@@ -102,7 +103,7 @@
         <label for="file">CSV 파일 고르기</label>
         <button id="sample" type="button">예시 파일 받기</button>
       </div>
-      <p class="hint">첫 줄에 Ia, Ib, VDC, IDC, T1, T2, T3, VD가 있어야 합니다. 값은 센서에서 읽은 0~1023 숫자 그대로, 10초(100줄) 이상 넣으세요.</p>
+      <p class="hint">시간 열이 있으면 0.1초 간격인지 확인합니다. 첫 줄에 Ia, Ib, VDC, IDC, T1, T2, T3, VD가 있어야 합니다. 값은 센서에서 읽은 0~1023 숫자 그대로, 10초(100줄) 이상 넣으세요.</p>
       <div id="report" aria-live="polite"></div>
     </section>
   </main>

@@ -4,15 +4,17 @@
   --b: #cfd9d6;
   --ink: #16211f;
   --soft: #3c4a47;
-  --mark: #5d7a73;
+  --mark: #4c6861;
   --paper: #f5f7f6;
   --rule: #cdd5d2;
   --muted: #55625f;
   --gutter: clamp(20px, 5vw, 72px);
   color-scheme: light;
 }
+[data-kind="wait"], [data-kind="blind"] { --a: #e3e4e6; --b: #c6c9cd; --ink: #1b1d20; --soft: #40444a; --mark: #5b6068; }
+[data-kind="check"] { --a: #f1e7c6; --b: #e2d097; --ink: #221b06; --soft: #3f3617; --mark: #7a5c00; }
 [data-kind="over"] { --a: #f3bf6d; --b: #e59a3f; --ink: #281602; --soft: #452a08; --mark: #a85c00; }
-[data-kind="open"] { --a: #ec9a68; --b: #d97742; --ink: #260d02; --soft: #3d1706; --mark: #a9440d; }
+[data-kind="open"], [data-kind="after"] { --a: #ec9a68; --b: #d97742; --ink: #260d02; --soft: #3d1706; --mark: #a9440d; }
 [data-kind="short"] { --a: #bd2c22; --b: #8f1812; --ink: #fff; --soft: #ffe3df; --mark: #b3231b; }
 
 * { box-sizing: border-box; margin: 0; }
@@ -64,6 +66,7 @@ h1 {
 }
 #reason { margin-top: clamp(14px, 2vw, 26px); font-size: clamp(1.125rem, 1.7vw, 1.5rem); line-height: 1.6; max-width: 34em; min-height: 3.2em; color: var(--soft); text-wrap: pretty; }
 .act { min-height: 96px; }
+#back { margin-left: 24px; }
 #next { font-weight: 600; font-size: clamp(1.125rem, 1.7vw, 1.5rem); min-height: 56px; }
 #smoke { max-width: 40em; line-height: 1.6; color: var(--soft); }
 #wave { display: block; width: calc(100% + var(--gutter) * 2); height: 100%; margin-inline: calc(var(--gutter) * -1); min-height: 90px; }
@@ -130,6 +133,8 @@ tr.odd th, tr.odd td:nth-child(2) { font-weight: 600; color: var(--mark); }
 .strip { display: flex; height: 40px; margin: 20px 0 6px; border-radius: 2px; overflow: hidden; }
 .strip span { min-width: 1px; }
 .k-normal { background: #cfd9d6; } .k-over { background: #e59a3f; } .k-open { background: #d97742; } .k-short { background: #a3201a; }
+.k-check { background: #e2d097; } .k-after { background: #ecc9b2; }
+.k-blind { background: repeating-linear-gradient(135deg, #c6c9cd 0 6px, #e3e4e6 6px 12px); }
 .spans { list-style: none; padding: 0; }
 .spans li { border-top: 1px solid var(--rule); display: grid; grid-template-columns: 8.5em minmax(0, 1fr) auto; gap: 16px; align-items: center; min-height: 52px; }
 
