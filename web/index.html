@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>EV Fault Co-Pilot</title>
+  <meta name="description" content="모터 센서 신호로 고장을 알아채고, 운전자가 지금 할 일 하나를 먼저 알려 줍니다.">
+  <meta name="theme-color" content="#dde4e2">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2316211f'/%3E%3Cpath d='M4 16h6l3-8 5 16 3-8h7' fill='none' stroke='%23e79a3c' stroke-width='2.6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-kind="normal">
+  <a class="skip" href="#why">판단 근거로 건너뛰기</a>
+
+  <section id="drive" aria-label="운전자 화면">
+    <header>
+      <p class="name">EV Fault Co-Pilot</p>
+      <nav aria-label="아래 내용">
+        <a href="#why">판단 근거</a>
+        <a href="#mine" class="wide">내 데이터</a>
+        <button id="sound" type="button" aria-pressed="false">소리 켜기</button>
+      </nav>
+    </header>
+
+    <div class="now" aria-live="assertive" aria-atomic="true">
+      <h1 id="say">판단 모델을 불러오는 중입니다</h1>
+      <p id="reason"></p>
+    </div>
+    <div class="act">
+      <button id="next" type="button" hidden></button>
+      <p id="smoke" hidden>연기가 나거나 타는 냄새가 나면 바로 내려 멀리 떨어지세요. 119에는 전기차라고 알리세요.</p>
+    </div>
+
+    <canvas id="wave" aria-hidden="true"></canvas>
+
+    <div class="play">
+      <div class="pick" role="group" aria-label="기록 고르기">
+        <button type="button" data-rec="F0" aria-pressed="false">정상</button>
+        <button type="button" data-rec="F6" aria-pressed="false">과열</button>
+        <button type="button" data-rec="F1" aria-pressed="false">단선</button>
+        <button type="button" data-rec="F4" aria-pressed="false">단락</button>
+      </div>
+      <div class="time">
+        <button id="toggle" type="button" disabled>재생</button>
+        <input id="seek" type="range" min="0" max="100" step="0.5" value="0" aria-label="재생 위치" disabled>
+        <output id="clock">0:00</output>
+      </div>
+      <p id="source">실험실 모터에서 잰 데이터입니다. 실제 차와 연결되어 있지 않습니다.</p>
+    </div>
+  </section>
+
+  <main>
+    <section id="why" tabindex="-1">
+      <h2 id="verdict">아직 판단하지 않았습니다</h2>
+      <p id="truth" class="lead"></p>
+      <div class="proof">
+        <figure>
+          <svg id="bridge" viewBox="0 0 360 250" role="img" aria-labelledby="bridge-cap"></svg>
+          <figcaption id="bridge-cap">배터리의 전기를 모터로 보내는 스위치 여섯 개입니다.</figcaption>
+        </figure>
+        <table>
+          <caption>최근 10초와 정상 기록 비교</caption>
+          <thead><tr><th scope="col">센서</th><th scope="col">지금</th><th scope="col">정상</th></tr></thead>
+          <tbody id="compare"></tbody>
+        </table>
+      </div>
+      <figure class="trace">
+        <svg id="trace" viewBox="0 0 1000 220" preserveAspectRatio="none" role="img" aria-labelledby="trace-cap"></svg>
+        <figcaption id="trace-cap"></figcaption>
+      </figure>
+      <h3>고장별 가능성</h3>
+      <ul id="odds"></ul>
+      <h3>다른 기록 보기</h3>
+      <div id="all" class="links"></div>
+    </section>
+
+    <section id="limits">
+      <h2>어디까지 믿을 수 있나</h2>
+      <div class="two">
+        <div>
+          <h3>시험한 결과</h3>
+          <p>학습에 쓰지 않은 3분 38초 데이터로 시험했습니다. 고장 종류는 99.0%, 고장 난 스위치까지는 97.6% 맞혔습니다.</p>
+          <p>정상 데이터 뒤에 고장 여덟 가지를 하나씩 이어 붙였을 때 모두 3.5~6.5초 안에 알렸습니다. 정상 데이터 1분 26초 동안 한 번도 잘못 알리지 않았습니다.</p>
+        </div>
+        <div>
+          <h3>믿으면 안 되는 때</h3>
+          <p>실험실 모터 한 대 데이터로 학습했습니다. 실제 차나 다른 모터에서는 시험하지 않았습니다.</p>
+          <p>학습과 시험에 쓴 데이터는 고장마다 한 번에 이어서 잰 것입니다. 새로 잰 데이터에서는 정확도가 더 낮을 수 있습니다.</p>
+          <p>배터리, 베어링, 타이어 등 학습하지 않은 고장은 찾지 못합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="mine">
+      <h2>내 데이터로 확인하기</h2>
+      <p class="lead">1초에 10번 잰 모터 데이터를 CSV로 넣으면 언제 어떤 고장이 보이는지 알려 줍니다. 파일은 이 기기 밖으로 나가지 않습니다.</p>
+      <div class="drop" id="drop">
+        <input id="file" type="file" accept=".csv,text/csv" class="sr">
+        <label for="file">CSV 파일 고르기</label>
+        <button id="sample" type="button">예시 파일 받기</button>
+      </div>
+      <p class="hint">첫 줄에 Ia, Ib, VDC, IDC, T1, T2, T3, VD가 있어야 합니다. 값은 센서에서 읽은 0~1023 숫자 그대로, 10초(100줄) 이상 넣으세요.</p>
+      <div id="report" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>데이터: Bacha 외, <a href="https://zenodo.org/records/13974503">PMSM Inverter Fault Dataset</a> (CC BY 4.0). 10초씩 나눠 학습에 쓰고 일부를 여기서 재생합니다.</p>
+    <p><a href="https://github.com/deephoon/EV-fault-GPT">코드와 실험 기록</a></p>
+  </footer>
+  <noscript><p>이 화면은 자바스크립트를 켜야 볼 수 있습니다.</p></noscript>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

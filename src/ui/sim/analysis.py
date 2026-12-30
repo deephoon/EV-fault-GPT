@@ -19,6 +19,7 @@ from src.xai.cam1d import GradCAM1D
 from .config import (
     CHANNEL_LABELS,
     FAULT_LABEL_INFO,
+    INVERTED_CHANNELS,
     NORMAL_LABEL_TOKENS,
     SAMPLE_RATE_HZ,
     SEVERITY_ORDER,
@@ -127,13 +128,16 @@ def compute_level_assignments(label_names: Iterable[str], calibrated_probs: np.n
 
 
 def classify_level(label_name: str, probability: float) -> str:
+    """위험 단계. 모델이 얼마나 확신하는지가 아니라 어떤 고장인지로 정함.
+
+    확신이 낮으면(0.75 미만) 한 단계 낮춤.
+    """
     if str(label_name).strip().lower() in NORMAL_LABEL_TOKENS:
         return "NORMAL"
-    if probability >= 0.9:
-        return "CRITICAL"
-    if probability >= 0.75:
-        return "WARNING"
-    return "ATTENTION"
+    sure = probability >= 0.75
+    if FAULT_LABEL_INFO.get(str(label_name).upper(), {}).get("kind") == "short":
+        return "CRITICAL" if sure else "WARNING"
+    return "WARNING" if sure else "ATTENTION"
 
 
 def friendly_channel_name(channel: str) -> str:
@@ -165,7 +169,7 @@ def summarize_sensor_highlights(sensors_summary: Dict[str, Dict[str, float]], li
     parts: List[str] = []
     for idx, (name, info) in enumerate(sensors_summary.items()):
         friendly = friendly_channel_name(name)
-        trend_text = friendly_trend_text(info.get("trend"))
+        trend_text = info.get("trend") or "안정"
         parts.append(f"{friendly}({trend_text})")
         if idx + 1 >= limit:
             break
@@ -177,7 +181,7 @@ def build_friendly_sensor_summary(sensors_summary: Dict[str, Dict[str, float]]) 
     for name, info in sensors_summary.items():
         f_name = friendly_channel_name(name)
         entry = dict(info)
-        entry["trend"] = friendly_trend_text(info.get("trend"))
+        entry["trend"] = info.get("trend") or "안정"
         friendly[f_name] = entry
     return friendly
 
@@ -250,7 +254,8 @@ def summarize_channels(
             "max": round(float(series.max()), 3),
             "min": round(float(series.min()), 3),
         }
-        diff = delta
+        # 온도는 숫자가 내려갈수록 뜨거워진 것이라 방향을 뒤집음
+        diff = -delta if name in INVERTED_CHANNELS else delta
         summary[name]["trend"] = friendly_trend_text(
             "rising_fast"
             if diff >= 1.0
