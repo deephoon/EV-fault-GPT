@@ -432,7 +432,8 @@ def prepare_driver_context(
             recommended_action="속도를 줄이고 차량 상태를 모니터링하세요.",
         )
         feedback = client.generate(payload)
-        if feedback.get("source") == "gpt_raw" or not feedback.get("description"):
+        # LLM을 못 쓰면 확률만 보는 공용 문구 대신 고장 종류에 맞는 문구를 씀
+        if str(feedback.get("source")).startswith(("gpt_raw", "fallback")) or not feedback.get("description"):
             feedback = build_model_fallback_feedback(
                 level_estimate=level_estimate,
                 fault_label=pred_label,

@@ -27,98 +27,101 @@ SAMPLE_RATE_HZ = 10.0
 WINDOW_DURATION_SEC = 10.0
 
 
+# 시험 구간의 창 번호. 이름은 그 창의 실제 라벨과 같아야 함
 SCENARIO_LIBRARY: Dict[str, List[Dict]] = {
-    "1️⃣ 정상 주행 · 15초": [
+    "정상 · 15초": [
         {"sample_index": 227, "duration": 5},
         {"sample_index": 507, "duration": 5},
         {"sample_index": 508, "duration": 5},
     ],
-    "2️⃣ 냉각 이상 경고 · 16초": [
+    "과열 · 18초": [
         {"sample_index": 227, "duration": 4},
-        {"sample_index": 713, "duration": 6},
         {"sample_index": 1417, "duration": 6},
+        {"sample_index": 1938, "duration": 8},
     ],
-    "3️⃣ 모터 권선 긴급 정지 · 18초": [
+    "단선 · 12초": [
         {"sample_index": 227, "duration": 4},
-        {"sample_index": 780, "duration": 5},
+        {"sample_index": 780, "duration": 4},
+        {"sample_index": 1000, "duration": 4},
+    ],
+    "단락 · 13초": [
+        {"sample_index": 227, "duration": 4},
         {"sample_index": 1300, "duration": 9},
     ],
-    "4️⃣ 배터리 전원 이상 · 18초": [
-        {"sample_index": 227, "duration": 4},
-        {"sample_index": 1938, "duration": 6},
-        {"sample_index": 2022, "duration": 8},
-    ],
-    "5️⃣ 센서 노이즈 주의 · 12초": [
-        {"sample_index": 227, "duration": 4},
-        {"sample_index": 742, "duration": 4},
-        {"sample_index": 230, "duration": 4},
-    ],
 }
 
 
+# 원본 데이터 설명서의 센서 이름(HB = 모터에 전기를 보내는 스위치 한 쌍)
 CHANNEL_LABELS = {
-    "i_a": "모터 상전류 A",
-    "i_b": "모터 상전류 B",
-    "i_c": "모터 상전류 C",
-    "u_a": "인버터 전압 A",
-    "u_b": "인버터 전압 B",
-    "u_c": "인버터 전압 C",
-    "speed": "모터 속도",
-    "torque": "모터 토크",
-    "temp_inverter": "전력 변환 장치 온도",
-    "temp_motor": "모터 온도",
-    "t1": "냉각 온도",
-    "T1": "냉각 온도",
-    "vd": "인버터 출력 전압",
-    "VD": "인버터 출력 전압",
+    "i_a": "모터 전류 A상",
+    "i_b": "모터 전류 B상",
+    "VDC": "입력 전압",
+    "IDC": "입력 전류",
+    "T1": "1번 스위치 온도",
+    "T2": "2번 스위치 온도",
+    "T3": "3번 스위치 온도",
+    "VD": "구동 전압",
 }
 
+# 온도 센서는 뜨거울수록 숫자가 작아짐(thermistor_calib_data: 26도 509, 60도 211)
+INVERTED_CHANNELS = {"T1", "T2", "T3"}
 
+
+# 라벨과 고장의 짝은 원본 녹화 파일(raw_data/fault_scenarios/*.txt)과 값을 맞춰 확인함
 FAULT_LABEL_INFO = {
     "F0": {
-        "name": "정상 상태",
-        "risk": "특별한 위험이 감지되지 않았습니다.",
-        "service": "정기 점검 일정만 준수하면 됩니다.",
+        "kind": "normal",
+        "name": "정상",
+        "risk": "이상 신호가 없습니다.",
+        "service": "정기 점검 일정만 지키면 됩니다.",
     },
     "F1": {
-        "name": "인버터 상 불균형",
-        "risk": "전력 변환 장치 과열 및 회생 제동 성능 저하 위험",
-        "service": "인버터 게이트 드라이브 및 상전류 밸런스 검사 필요",
+        "kind": "open",
+        "name": "2번 위쪽 스위치 단선",
+        "risk": "모터 힘이 약해지거나 떨릴 위험",
+        "service": "2번 위쪽 스위치와 게이트 구동 회로 점검 필요",
     },
     "F2": {
-        "name": "베어링 진동 이상",
-        "risk": "모터 회전부 손상과 주행 중 갑작스러운 소음/떨림 위험",
-        "service": "베어링 교체 및 정밀 진동 진단 권장",
+        "kind": "open",
+        "name": "3번 아래쪽 스위치 단선",
+        "risk": "모터 힘이 약해지거나 떨릴 위험",
+        "service": "3번 아래쪽 스위치와 게이트 구동 회로 점검 필요",
     },
     "F3": {
-        "name": "모터 과전류",
-        "risk": "권선 과열과 화재 위험",
-        "service": "전류 센서 및 드라이브 단계 점검, 권선 절연 검사 필요",
+        "kind": "short",
+        "name": "1번 아래쪽 스위치 단락",
+        "risk": "부품이 타거나 모터가 갑자기 힘을 잃을 위험",
+        "service": "1번 아래쪽 스위치와 과전류 보호 회로 점검 필요",
     },
     "F4": {
-        "name": "전력 변환 장치 과부하",
-        "risk": "인버터 손상 및 주행 중 출력 저하",
-        "service": "DC-LINK 커패시터와 스위칭 소자 점검 필요",
+        "kind": "short",
+        "name": "2번 위쪽 스위치 단락",
+        "risk": "부품이 타거나 모터가 갑자기 힘을 잃을 위험",
+        "service": "2번 위쪽 스위치와 과전류 보호 회로 점검 필요",
     },
     "F5": {
-        "name": "냉각 계통 이상",
-        "risk": "냉각 불량으로 인한 온도 급상승",
-        "service": "냉각수 순환 및 펌프, 라디에이터 점검 필요",
+        "kind": "short",
+        "name": "3번 위쪽 스위치 단락",
+        "risk": "부품이 타거나 모터가 갑자기 힘을 잃을 위험",
+        "service": "3번 위쪽 스위치와 과전류 보호 회로 점검 필요",
     },
     "F6": {
-        "name": "센서 신호 이상",
-        "risk": "오작동으로 인한 제어 오류",
-        "service": "센서 배선 및 접속부 점검, 보정 필요",
+        "kind": "over",
+        "name": "1번 스위치 과열",
+        "risk": "출력이 제한되고 부품이 상할 위험",
+        "service": "1번 스위치의 방열판과 냉각 계통 점검 필요",
     },
     "F7": {
-        "name": "토크 전달 불안정",
-        "risk": "가속 응답 지연 및 진동",
-        "service": "구동축/감속기 유격 점검 필요",
+        "kind": "over",
+        "name": "1·2번 스위치 과열",
+        "risk": "출력이 제한되고 부품이 상할 위험",
+        "service": "1번과 2번 스위치의 방열판과 냉각 계통 점검 필요",
     },
     "F8": {
-        "name": "배터리 전원 이상",
-        "risk": "전원 공급 불안정 및 긴급정지 위험",
-        "service": "배터리 팩, 릴레이, 접촉저항 검사 필요",
+        "kind": "over",
+        "name": "3번 스위치 과열",
+        "risk": "출력이 제한되고 부품이 상할 위험",
+        "service": "3번 스위치의 방열판과 냉각 계통 점검 필요",
     },
 }
 
